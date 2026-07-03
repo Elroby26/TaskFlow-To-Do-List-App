@@ -1,0 +1,105 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskFlow | Modern To-Do List</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-label="TaskFlow To-Do Application">
+      <section class="task-card" role="application">
+        <header class="task-header">
+          <div>
+            <p class="eyebrow">✅ Simple. Fast. Productive.</p>
+            <h1>TaskFlow</h1>
+            <p class="subtext">
+              A clean to-do list with smart filters, local storage, and smooth
+              interactions.
+            </p>
+          </div>
+          <span class="header-icon" aria-hidden="true">📋</span>
+        </header>
+
+        <form id="taskForm" class="task-form" aria-label="Add a new task">
+          <label for="taskInput" class="sr-only">New task description</label>
+          <div class="input-group">
+            <input
+              id="taskInput"
+              type="text"
+              placeholder="Type a new task..."
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-primary" aria-label="Add task">
+              ➕ Add
+            </button>
+          </div>
+          <p
+            id="errorMessage"
+            class="error-message"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </form>
+
+        <div class="summary-panel" aria-live="polite">
+          <div class="summary-item">
+            <strong id="totalCount">0</strong>
+            <span>Total</span>
+          </div>
+          <div class="summary-item">
+            <strong id="completedCount">0</strong>
+            <span>Completed</span>
+          </div>
+          <div class="summary-item">
+            <strong id="remainingCount">0</strong>
+            <span>Remaining</span>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <div class="filter-group" role="group" aria-label="Task filters">
+            <button type="button" class="filter-btn active" data-filter="all">
+              All
+            </button>
+            <button type="button" class="filter-btn" data-filter="active">
+              Active
+            </button>
+            <button type="button" class="filter-btn" data-filter="completed">
+              Completed
+            </button>
+          </div>
+          <div class="action-group">
+            <button
+              id="clearCompletedBtn"
+              type="button"
+              class="btn btn-secondary"
+            >
+              Clear Completed
+            </button>
+            <button id="deleteAllBtn" type="button" class="btn btn-danger">
+              Delete All
+            </button>
+          </div>
+        </div>
+
+        <div class="task-list-container">
+          <ul id="taskList" class="task-list" aria-label="Task list"></ul>
+          <div
+            id="emptyState"
+            class="empty-state"
+            role="status"
+            aria-live="polite"
+          >
+            <span class="empty-emoji">☁️</span>
+            <h2>No tasks yet</h2>
+            <p>Add your first task to get started and stay productive.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
